@@ -57,7 +57,7 @@
     goto :open_asset
 
     :check_script
-    const-string v0, "https://appassets[.]androidplatform[.]net/ziwei/([a-z-]+|readings/[0-9]{4}-[0-9]{2})[.]js"
+    const-string v0, "https://appassets[.]androidplatform[.]net/ziwei/([a-z-]+|pdf-positions/[0-9]{1,2}-[0-9]{1,3}|readings/[0-9]{4}-[0-9]{2})[.]js"
     invoke-virtual {p2, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
     move-result v1
     if-nez v1, :script_path

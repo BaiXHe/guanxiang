@@ -27,10 +27,10 @@ def manifest(data):
    a=i+16+u16(i+24)
    for j in range(u16(i+28)):
     at=a+j*u16(i+26);name=strings[u32(at+4)];v=u32(at+16)
-    if name=='versionCode':struct.pack_into('<I',b,at+16,3);print('versionCode',v,'->',3);changed.add(name)
+    if name=='versionCode':struct.pack_into('<I',b,at+16,4);print('versionCode',v,'->',4);changed.add(name)
     if name=='versionName':
      assert strings[v]=='1.0'
-     p,l,enc=locations[v];b[p:p+l]='1.0'.encode(enc);changed.add(name)
+     p,l,enc=locations[v];b[p:p+l]='1.1'.encode(enc);changed.add(name)
     if name=='package':assert strings[v]=='com.nishi.guanxiang';changed.add(name)
   i+=size
  assert len(changed)==3

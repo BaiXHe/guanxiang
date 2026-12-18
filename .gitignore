@@ -5,3 +5,4 @@ assets/ziwei/readings/
 *.keystore
 *.apk
 .env
+/assets/ziwei/pdf-positions/

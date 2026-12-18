@@ -1,11 +1,17 @@
 # 观象
 
-[下载新签名正式版 1.0](https://github.com/myname66/guanxiang/releases/download/v1.0/Guanxiang-1.0.apk)。本系列从 versionCode 3 开始。旧签名应用请先备份并核实记录，再决定是否卸载切换。
+## 1.1 实时搜索
+
+输入关键词后，卦名、起卦记录和资料摘要中的匹配文字会显示黄色底色。点正文搜索结果进入 PDF 时，阅读器自动滚到第一个能定位的匹配位置，页内高亮约 3 秒。纯扫描页及文字层与索引不一致的内容可能无法定位。
+
+[下载 1.1 正式版](https://github.com/BaiXHe/guanxiang/releases/download/v1.1/Guanxiang-1.1.apk) · versionCode 4，沿用本仓库正式版 1.0 签名。
+
+[下载新签名正式版 1.0](https://github.com/BaiXHe/guanxiang/releases/download/v1.0/Guanxiang-1.0.apk)。本系列从 versionCode 3 开始。旧签名应用请先备份并核实记录，再决定是否卸载切换。
 安卓应用，包名 com.nishi.guanxiang。当前工程以 v1.0 APK 为基础，包含 WebView 页面、紫微排盘、主题分类、按月读取解读资料和可选 DeepSeek 接口。
 
 [开发与实验记录](jg.txt) · [AI 接手指南](AGENTS.md)
 
-[下载 v1.1 预览版 APK 和构建数据](https://github.com/myname66/guanxiang/releases/tag/v1.1-preview)
+[下载 v1.1 预览版 APK 和构建数据](https://github.com/BaiXHe/guanxiang/releases/tag/v1.1-preview)
 
 预览版适合在未安装原版的测试设备使用。它使用独立预览签名，无法覆盖原版。为保留记录，请保留手机上的 v1.0。
 
