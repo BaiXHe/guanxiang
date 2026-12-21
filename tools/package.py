@@ -47,6 +47,10 @@ with zipfile.ZipFile(base_apk) as src,zipfile.ZipFile(output,'w') as dst:
  assert page.count(anchor)==1 and page.count('function result(record){')==1
  page=page.replace(anchor,anchor+'\n  container.append(coursePanel(number));')
  page=page.replace('function result(record){',panel+'\nfunction result(record){')
+ library=Path(__file__).with_name('ni-library.js').read_text(encoding='utf-8')
+ reader_anchor="const reader=$('#reader');"
+ assert page.count(reader_anchor)==1
+ page=page.replace(reader_anchor,library+'\n'+reader_anchor)
  for f in assets.rglob('*'):
   if f==assets/'index.html':
    dst.writestr('assets/index.html',page.encode('utf-8'),compress_type=zipfile.ZIP_DEFLATED)
