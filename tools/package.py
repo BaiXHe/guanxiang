@@ -41,5 +41,13 @@ with zipfile.ZipFile(base_apk) as src,zipfile.ZipFile(output,'w') as dst:
   if re.match(r'META-INF/(?:MANIFEST.MF|[^/]+\.(?:RSA|DSA|EC|SF))$',name,re.I) or name=='assets/index.html':continue
   data=Path(dex_path).read_bytes() if name=='classes.dex' else src.read(name)
   dst.writestr(info,manifest(data) if name=='AndroidManifest.xml' else data)
+ page=(assets/'index.html').read_text(encoding='utf-8')
+ panel=Path(__file__).with_name('course-panel.js').read_text(encoding='utf-8')
+ anchor="element('blockquote','卦辞　'+note[0]));"
+ assert page.count(anchor)==1 and page.count('function result(record){')==1
+ page=page.replace(anchor,anchor+'\n  container.append(coursePanel(number));')
+ page=page.replace('function result(record){',panel+'\nfunction result(record){')
  for f in assets.rglob('*'):
-  if f.is_file():dst.write(f,'assets/'+str(f.relative_to(assets)),compress_type=zipfile.ZIP_DEFLATED,compresslevel=4)
+  if f==assets/'index.html':
+   dst.writestr('assets/index.html',page.encode('utf-8'),compress_type=zipfile.ZIP_DEFLATED)
+  elif f.is_file():dst.write(f,'assets/'+str(f.relative_to(assets)),compress_type=zipfile.ZIP_DEFLATED,compresslevel=4)
