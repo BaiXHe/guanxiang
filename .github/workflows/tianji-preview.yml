@@ -1,0 +1,26 @@
+name: Tianji signed preview
+on:
+  push:
+    branches: [feature/tianji-64]
+    paths: ['tools/tianji-preview.json']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble preview from published base and detached public signature
+        run: |
+          curl -fLsS --retry 3 https://github.com/BaiXHe/guanxiang/releases/download/v1.1/Guanxiang-1.1.apk -o base.apk
+          python3 tools/tianji-preview.py base.apk Guanxiang-Tianji.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs Guanxiang-Tianji.apk
+      - name: Publish verified APK as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "tianji-${GITHUB_SHA:0:8}" Guanxiang-Tianji.apk --target "$GITHUB_SHA" --prerelease --title '观象 · 倪师版（独立安装）' --notes '独立包名，可与原版和早期预览版并存。含六十四卦课堂转写摘录、AI 解读和图解。语料来源与许可见应用内说明。'
