@@ -43,9 +43,9 @@ with zipfile.ZipFile(base_apk) as src,zipfile.ZipFile(output,'w') as dst:
   dst.writestr(info,manifest(data) if name=='AndroidManifest.xml' else data)
  page=(assets/'index.html').read_text(encoding='utf-8')
  panel=Path(__file__).with_name('course-panel.js').read_text(encoding='utf-8')
- anchor="element('blockquote','卦辞　'+note[0]));"
+ anchor="const note=data.notes[number-1];"
  assert page.count(anchor)==1 and page.count('function result(record){')==1
- page=page.replace(anchor,anchor+'\n  container.append(coursePanel(number));')
+ page=page.replace(anchor,"container.append(coursePanel(number,moving,label==='变卦'));\n  " + anchor)
  page=page.replace('function result(record){',panel+'\nfunction result(record){')
  library=Path(__file__).with_name('ni-library.js').read_text(encoding='utf-8')
  reader_anchor="const reader=$('#reader');"
