@@ -24,18 +24,31 @@ def manifest(blob):
     b[pos:pos+6] = b'\x06\x00' + '观象·倪师版'.encode('utf-16le')
     struct.pack_into('<I', b, 4, len(b))
     struct.pack_into('<I', b, 12, pool + 8)
-    return b
+    # Version fields in the pinned 1.1 binary AndroidManifest.
+    assert b.count('1.1'.encode('utf-16le')) == 1
+    b = b.replace('1.1'.encode('utf-16le'), '1.2'.encode('utf-16le'))
+    start = pool + 16
+    while start < len(b):
+        kind, _, size = struct.unpack_from('<HHI', b, start)
+        if kind == 0x102:
+            attr = start + 16 + struct.unpack_from('<H', b, start + 24)[0]
+            assert struct.unpack_from('<I', b, attr + 4)[0] == 6
+            assert struct.unpack_from('<I', b, attr + 16)[0] == 4
+            struct.pack_into('<I', b, attr + 16, 5)
+            return b
+        start += size
+    raise ValueError('Missing manifest element')
 
 
 def home(blob):
     page = blob.decode()
     panel = (ROOT / 'course-panel.js').read_text(encoding='utf8')
     library = (ROOT / 'ni-library.js').read_text(encoding='utf8')
-    anchor = "element('blockquote','卦辞　'+note[0]));"
+    anchor = "const note=data.notes[number-1];"
     result = 'function result(record){'
     reader = "const reader=$('#reader');"
     assert all(page.count(a) == 1 for a in (anchor, result, reader))
-    page = page.replace(anchor, anchor + '\n  container.append(coursePanel(number));')
+    page = page.replace(anchor, "container.append(coursePanel(number,moving,label==='变卦'));\n  " + anchor)
     return page.replace(result, panel + '\n' + result).replace(reader, library + '\n' + reader).encode()
 
 
